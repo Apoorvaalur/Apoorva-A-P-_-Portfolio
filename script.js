@@ -719,6 +719,7 @@ PESITM CSE (2022-2026) | CGPA: 7.5/10</code></pre>`;
       e.preventDefault();
       try {
         const response = await fetch(link.href);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const blob = await response.blob();
         const blobUrl = window.URL.createObjectURL(blob);
 
